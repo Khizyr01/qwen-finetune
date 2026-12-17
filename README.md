@@ -2,7 +2,7 @@
 ## Install WSL2 + Ubuntu (Powershell @ Admin)
 wsl --install -d Ubuntu-24.04
 
-## Update (if required)
+## Update WSL (if required)
 wsl --update
 wsl -l -v
 

@@ -13,15 +13,6 @@ SYSTEM_PROMPT = ("You are a SQL generator. Given a database schema and a questio
 tokenizer = AutoTokenizer.from_pretrained(MODEL)
 assert tokenizer.eos_token == "<|im_end|>", f"Unexpected EOS: {tokenizer.eos_token}"
 
-dataset = load_dataset("b-mc2/sql-create-context", split='train') # load the dataset and split for train
-
-# split the data by schema
-rng = random.Random(SEED)
-ctx = sorted(set(dataset['context']))
-rng.shuffle(ctx)
-test_set = set(ctx[:300])
-eval_set = set(ctx[300:450])
-
 
 def build(sq):
     messages = [
@@ -55,6 +46,15 @@ def n_token(sq):
 
 
 if __name__ == "__main__":
+    dataset = load_dataset("b-mc2/sql-create-context", split='train') # load the dataset and split for train
+
+    # split the data by schema
+    rng = random.Random(SEED)
+    ctx = sorted(set(dataset['context']))
+    rng.shuffle(ctx)
+    test_set = set(ctx[:300])
+    eval_set = set(ctx[300:450])
+
     buckets = {
         'train': [],
         'test': [],
